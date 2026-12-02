@@ -1686,7 +1686,7 @@ ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
 ServiceBinary  = %10%\system32\drivers\CTERFXFX.SYS
 
 [Strings]
-CREAF="Creative"
+CREAF="Modded by kgtmaven"
 StrDisk="Creative Installer CD-ROM"
 CLMfgName="Creative Technology, Ltd."
 EMU10K1.DeviceDesc="Creative EMU10K1 Audio Processor (WDM)"

@@ -1,4 +1,4 @@
-; Creative Software SoundFont Synthesizer INF File (PCMCIA)
+; Creative Software SoundFont Synthesizer INF File
 ;
 ; Copyright 1995-2021, Creative Technology Ltd.
 
@@ -13,12 +13,12 @@ CatalogFile.NTAMD64=ctusfsyx.cat
 DriverVer=08/18/2021,5.12.01.415
 
 [Manufacturer]
-%MfgName%=Creative, NTAMD64
+%MfgName%=Creative, NTX86, NTAMD64
 
 ;[DefaultInstall.NT]
 ;AddReg = WDM_SFSYNTH.DeviceRegistration
 
-[Creative]
+[Creative.NTX86]
 %WDM_SFSYNTH.DeviceDesc%   = WDM_SFSYNTH,   SW\{FEF6DAE8-FDA7-43fc-8825-1101DEDE9255}
 
 [Creative.NTAMD64]
