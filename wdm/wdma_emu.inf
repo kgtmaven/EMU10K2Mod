@@ -1,7 +1,7 @@
 ;-------------------------------------------------------------------------
 ;
 ; Creative Technology Ltd.
-;     Copyright (c) Creative Technology Ltd, 1994-2022.
+;     Copyright (c) Creative Technology Ltd, 1994-2025.
 ;
 ; Description
 ;     This inf file contains the following device for Creative's audio card.
@@ -10,8 +10,8 @@
 ;       - PCI\VEN_1102&DEV_0008&CC_040100
 ;       - PCI\VEN_1102&DEV_0004&CC_040100
 ;
-;  Modified Date: 26 January 2022
-;  Version: 3.01.0063
+;  Modified Date: 25 August 2026
+;  Version: 3.02.0105
 ;
 ;-------------------------------------------------------------------------
 [Version]
@@ -20,7 +20,7 @@ Class=MEDIA
 ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
 provider=%CREAF%
 LayoutFile=layout.inf, layout1.inf, layout2.inf
-DriverVer=01/26/2022, 6.0.301.0063
+DriverVer=08/26/2026, 6.0.302.0105
 ;CatalogFile=wdma_emu.cat
 CatalogFile.NTX86=wdm_emu.cat
 CatalogFile.NTAMD64=wdmemu64.cat
@@ -334,6 +334,9 @@ HKR,Drivers\midi\wdmaud.drv, Description,,%Audigy.DeviceDesc%
 HKR,Drivers\mixer\wdmaud.drv,Description,,%Audigy.DeviceDesc%
 HKR,,SetupPreferredAudioDevices,3,01,00,00,00
 HKLM,%StrCTKey%\DATABASE\PRODUCT\LANG,,,"CTDLANG.DAT"
+HKLM,%StrCTKey%\DATABASE\PRODUCT\LangResource,"InstallResource",,"%%SystemRoot%%\SysWow64\INRES.DLL"
+HKLM,%StrCTKey%\DATABASE\PRODUCT\LangResource,"DevconResource",,"%%SystemRoot%%\SysWow64\CTDCRES.DLL"
+HKLM,%StrCTKey%\DATABASE\PRODUCT\LangResource,"CtPanelResource",,"%%SystemRoot%%\SysWow64\CTPRES.DLL"
 HKLM,%StrCTKey%\DATABASE\PRODUCT\NLLANG,,,"CTDNLSTR.DAT"
 HKLM,%StrCTKey%\DATABASE\PRODUCT\SILICON,,,"CTSTATIC.DAT"
 HKLM,%StrCTKey%\DATABASE\PRODUCT\DGBOARD,,,"CTDAUGHT.DAT"
@@ -341,10 +344,17 @@ HKLM,%StrCTKey%\DATABASE\PRODUCT\FEATURE,"PCI&VEN_1102&DEV_0004",,"CTBAS2W.DAT"
 HKLM,%StrCTKey%\DATABASE\PRODUCT\FEATURE,"PCI&VEN_1102&DEV_0008",,"CTBAS2W.DAT"
 HKLM,%StrCTKey%\DATABASE\PRODUCT\FEATURE,"PCI&VEN_1102&DEV_0004&SUBSYS_FFFFFFFF",,"CTSBAS2W.DAT"
 HKLM,%StrCTKey%\DATABASE\PRODUCT\FEATURE,"PCI&VEN_1102&DEV_0008&SUBSYS_FFFFFFFF",,"CTSBAS2W.DAT"
+HKLM,%StrCTKey%\DATABASE\PRODUCT\FEATURE,"PCI&VEN_1102&DEV_0008&SUBSYS_10241102",,"DATA\CTP1550W.DAT"
+HKLM,%StrCTKey%\DATABASE\PRODUCT\FEATURE,"PCI&VEN_1102&DEV_0008&SUBSYS_10251102",,"DATA\CTP0612L.DAT"
+
 HKLM,%StrCTKey%\HardwareID\PCI&VEN_1102&DEV_0004,DeviceType,,"AUDIO"
 HKLM,%StrCTKey%\HardwareID\PCI&VEN_1102&DEV_0008,DeviceType,,"AUDIO"
 ;for coinstaller
 HKLM,%StrCTKey%\coinstaller,norunexe,0x00010001,1
+
+HKLM,%StrCTKey%\Cthelper\PCI&VEN_1102&DEV_0008,DLL_01,,"ctspkhlp"
+
+HKLM,%StrEMU10KxHomeKey%\DriverSettings,FilterSpeakerMode,0x00010001,65664
 
 [Audigy2PCMCIA.AddReg]
 HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
